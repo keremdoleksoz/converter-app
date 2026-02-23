@@ -6,20 +6,19 @@
 
 
 <body>
- <form action="Convert" method="post">
-    <label for = "Converter">Select a type</label>
+
+ <form id="typebox" method="post">
+    <label for = "typebox">Select a type</label>
     <select name="Type" id="type">
         <option value="Weight">Weight</option>
         <option value="Length">Length</option>
         <option value="Liquids">Liquids</option>
         <option value="Temperatures">Temperatures</option>
-    </select> 
+    </select>   
+    <label for="input">Enter a value</label> <input type="number" id="inputbox" placeholder="..." name="inputbox" step="any" required> 
+    <label for="output">Result</label> <input type="number" id="outputbox" placeholder="..." name="outputbox" readonly>
+    
  </form>
-
- <form action="Output" method="get">
-
- </form>
-
 </body>
 
 
