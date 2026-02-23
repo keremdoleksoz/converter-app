@@ -1,24 +1,31 @@
 <!DOCTYPE html>
 <html>
+
 <head>
-  <title>Converter App</title>
+    <title>Converter App</title>
 </head>
 
 
 <body>
 
- <form id="typebox" method="post">
-    <label for = "typebox">Select a type</label>
-    <select name="Type" id="type">
-        <option value="Weight">Weight</option>
-        <option value="Length">Length</option>
-        <option value="Liquids">Liquids</option>
-        <option value="Temperatures">Temperatures</option>
-    </select>   
-    <label for="input">Enter a value</label> <input type="number" id="inputbox" placeholder="..." name="inputbox" step="any" required> 
-    <label for="output">Result</label> <input type="number" id="outputbox" placeholder="..." name="outputbox" readonly>
-    
- </form>
+    <form id="typebox" method="post">
+        <label for="typebox">Select a type</label>
+        <select name="Type" id="type">
+            <option value="Weight">Weight</option>
+            <option value="Length">Length</option>
+            <option value="Liquids">Liquids</option>
+            <option value="Temperatures">Temperatures</option>
+        </select>
+
+
+        <label for="input">Enter a value</label> <input type="number" id="inputbox" placeholder="..." name="inputbox"step="any" required>
+        <select class="box1" id="box1"></select>
+        <select class="box2" id="box2"></select>
+        <button onclick="test()">test</button>
+        <label for="output">Result</label> <input type="number" id="outputbox" placeholder="..." name="outputbox" readonly>
+    </form>
+
+    <script src="app.js"></script>
 </body>
 
 
