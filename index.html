@@ -6,17 +6,20 @@
 
 
 <body>
- <form action="Weight Convert" method="post">
-    <label for = "weight">Enter weight</label>
-    <input type = "dropbox" min="0" name = "weight" id = "weight" required>
-    <select name="Weight" id="weight">
-        <option value="kilo">kilo</option>
-        <option value="gram">gram</option>
-        <option value="pound">pound</option>
-       
+ <form action="Convert" method="post">
+    <label for = "Converter">Select a type</label>
+    <select name="Type" id="type">
+        <option value="Weight">Weight</option>
+        <option value="Length">Length</option>
+        <option value="Liquids">Liquids</option>
+        <option value="Temperatures">Temperatures</option>
+    </select> 
+ </form>
 
+ <form action="Output" method="get">
 
-    </select>
+ </form>
+
 </body>
 
 
