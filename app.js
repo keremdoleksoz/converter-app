@@ -2,6 +2,7 @@
 function test() {
 
   const type = document.getElementById("type");
+  const input = document.getElementById("inputbox")
   const box1 = document.getElementById("box1");
   const box2 = document.getElementById("box2");
   const output = document.getElementById("outputbox");
@@ -104,9 +105,163 @@ function test() {
           box2.appendChild(options2);
         }
       })
-
-
     }
   })
+}
+
+// ***********************************************************INPUT CONTROL**********************************************************
+
+function validateInput(num, type, inputUnit){
+  if(Number.isNaN(num)){
+    alert("Please enter a value")
+    return false;
+  }
+
+  else if( type != "Temperature" && num < 0){
+    alert("Physical Quantities can't take negative values");
+    return false;
+  }
+
+  else if(type == "Temperature"){
+    const x = toCelcius(num, inputUnit);
+
+    if(x < -273.15){
+      alert("Temperature can't be below the absolute zero point.");
+      return false;
+    }
+  }
+
+  return true;
+}
+
+
+// *********************************************************** WEIGHT CONVERTION **********************************************************
+function weightConvert() {
+
+  const num = Number(test.input.value);
+  const inputUnit = test.box1.value;
+  const outputUnit = test.box2.value;
+
+  if(!validateInput(num, "Weight" , inputUnit)) return;
+
+  const gram = toGram(num, inputUnit);
+  const result = fromGram(gram, outputUnit);
+
+  test.output.value = result;
+
+}
+
+function toGram(value, unit) {
+  switch (unit) {
+    case "Kg": return value * 1000;
+    case "g": return value;
+    case "lb": return value * 453.59237;
+  }
+}
+
+function fromGram(gram, unit) {
+  switch (unit) {
+    case "Kg": return gram / 1000;
+    case "g": return gram;
+    case "lb": return gram / 453.59237
+  }
+}
+
+// *********************************************************** LENGTH CONVERTION **********************************************************
+function lengthConvert() {
+
+  const num = Number(test.input.value);
+  const inputUnit = test.box1.value;
+  const outputUnit = test.box2.value;
+
+  const centimeter = toCentimeter(num, inputUnit);
+  const result = fromCentimeter(centimeter, outputUnit);
+
+  test.output.value = result;
+
+}
+
+function toCentimeter(value, unit) {
+  switch (unit) {
+    case "m": return value * 100;
+    case "cm": return value;
+    case "feet": return value * 30.48;
+    case "inch": return value * 2.54;
+  }
+
+}
+
+function fromCentimeter(centimeter, unit) {
+  switch (unit) {
+    case "m": return centimeter / 100;
+    case "cm": return centimeter;
+    case "feet": return centimeter / 30.48;
+    case "inch": return centimeter / 2.54;
+  }
+}
+
+
+// *********************************************************** TEMPERATURE CONVERTION **********************************************************
+
+function temperatureConvert() {
+
+  const num = Number(test.input.value);
+  const inputUnit = test.box1.value;
+  const outputUnit = test.box2.value;
+
+  const celcius = toCelcius(num, inputUnit);
+  const result = fromCelcius(celcius, outputUnit);
+
+  test.output.value = result;
+
+}
+
+function toCelcius(value, unit) {
+  switch (unit) {
+    case "C": return value;
+    case "F": return (value - 32) / 1.8;
+    case "K": return value - 273.15;
+  }
+
+}
+
+function fromCelcius(celcius, unit) {
+  switch (unit) {
+    case "C": return celcius;
+    case "F": return (celcius * 1.8) + 32;
+    case "K": return celcius + 273.15;
+  }
+
+}
+
+// *********************************************************** LIQUID CONVERTION **********************************************************
+
+function liquidConvert() {
+
+  const num = Number(test.input.value);
+  const inputUnit = test.box1.value;
+  const outputUnit = test.box2.value;
+
+  const milileter = toMilileter(num, inputUnit);
+  const result = fromMilileter(milileter, outputUnit);
+
+  test.output.value = result;
+
+}
+
+function toMilileter(value, unit) {
+  switch (unit) {
+    case "L": return value * 1000;
+    case "ml": return value;
+    case "gal": return value * 3785.41;
+  }
+}
+
+function fromMilileter(milileter, unit) {
+  switch (unit) {
+    case "L": return milileter / 1000;
+    case "ml": return milileter;
+    case "gal": return milileter / 3785.41;
+  }
 }
 
