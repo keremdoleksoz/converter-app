@@ -12,103 +12,80 @@ function test() {
   const liquidUnits = ["L", "ml", "gal"];
 
 
-
   type.addEventListener("change", () => {
+    const key = type.value;
 
     console.log("aaaaa")
-    const key = type.value;
-    box1.innerHTML = "";
-    box2.innerHTML = "";
 
     // ***********************************************************WEIGHT**********************************************************
-
     if (key == "Weight") {
-      for (i = 0; i < weightUnits.length; i++) {
-        const options = document.createElement("option");
-        options.value = weightUnits[i];
-        options.textContent = weightUnits[i];
-        box1.appendChild(options);
-      }
+      fillBox1();
+      fillBox2();
+      weightConvert();
 
       box1.addEventListener("change", () => {
-        box2.innerHTML = "";
-        const box2Units = weightUnits.filter(unit => unit !== box1.value);
-        for (j = 0; j < box2Units.length; j++) {
-          const options2 = document.createElement("option")
-          options2.value = box2Units[j];
-          options2.textContent = box2Units[j];
-          box2.appendChild(options2);
-        }
-      })
+        fillBox2();
+        weightConvert();
+      });
 
-      weightConvert();
+      box2.addEventListener("change", () => {
+        weightConvert();
+      });
     }
+
 
     // ***********************************************************LENGTH**********************************************************
 
-    else if (key == "Length") {
-      for (i = 0; i < lengthUnits.length; i++) {
-        const options = document.createElement("option");
-        options.value = lengthUnits[i];
-        options.textContent = lengthUnits[i];
-        box1.appendChild(options);
-      }
+      else if (key == "Length") {
+        console.log("merhaba")
+      fillBox1();
+      fillBox2();
+      lengthConvert();
 
       box1.addEventListener("change", () => {
-        box2.innerHTML = "";
-        const box2Units = lengthUnits.filter(unit => unit !== box1.value);
-        for (j = 0; j < box2Units.length; j++) {
-          const options2 = document.createElement("option")
-          options2.value = box2Units[j];
-          options2.textContent = box2Units[j];
-          box2.appendChild(options2);
-        }
-      })
+        fillBox2();
+        lengthConvert();
+      });
+
+      box2.addEventListener("change", () => {
+        lengthConvert();
+      });
     }
 
-    // ***********************************************************TEMPERATURES**********************************************************
 
-    else if (key == "Temperatures") {
-      for (i = 0; i < temperatureUnits.length; i++) {
-        const options = document.createElement("option");
-        options.value = temperatureUnits[i];
-        options.textContent = temperatureUnits[i];
-        box1.appendChild(options);
+    // ***********************************************************TEMPERATURES****************************************************
 
-      }
+      else if (key == "Temperatures") {
+      fillBox1();
+      fillBox2();
+      temperatureConvert();
 
       box1.addEventListener("change", () => {
-        box2.innerHTML = "";
-        const box2Units = temperatureUnits.filter(unit => unit !== box1.value);
-        for (j = 0; j < box2Units.length; j++) {
-          const options2 = document.createElement("option")
-          options2.value = box2Units[j];
-          options2.textContent = box2Units[j];
-          box2.appendChild(options2);
-        }
-      })
+        fillBox2();
+        temperatureConvert();
+      });
+
+      box2.addEventListener("change", () => {
+        temperatureConvert();
+      });
     }
+
 
     // ***********************************************************LIQUIDS**********************************************************
 
-    else if (key == "Liquids") {
-      for (i = 0; i < liquidUnits.length; i++) {
-        const options = document.createElement("option");
-        options.value = liquidUnits[i];
-        options.textContent = liquidUnits[i];
-        box1.appendChild(options);
+     else if (key == "Liquids") {
+      fillBox1();
+      fillBox2();
+      liquidConvert();
 
-      }
       box1.addEventListener("change", () => {
-        box2.innerHTML = "";
-        const box2Units = liquidUnits.filter(unit => unit !== box1.value);
-        for (j = 0; j < box2Units.length; j++) {
-          const options2 = document.createElement("option")
-          options2.value = box2Units[j];
-          options2.textContent = box2Units[j];
-          box2.appendChild(options2);
-        }
-      })
+        fillBox2();
+        liquidConvert();
+      });
+
+      box2.addEventListener("change", () => {
+        liquidConvert();
+      });
     }
   })
 }
@@ -144,7 +121,6 @@ function weightConvert() {
 
   console.log("xxxx");
 
-
   const numElement = document.getElementById("inputbox");
   const num = parseFloat(numElement.value);
   const inputUnitElement = document.getElementById("box1");
@@ -156,9 +132,9 @@ function weightConvert() {
   if (!validateInput(num, "Weight", inputUnit)) return;
 
   const gram = toGram(num, inputUnit);
-  console.log(gram, "gramreturn")
+  //console.log(gram, "gramreturn")
   const result = fromGram(gram, outputUnit);
-  console.log(result, "result donus")
+ // console.log(result, "result donus")
 
   output.value = result;
 
@@ -186,9 +162,12 @@ function fromGram(gram, unit) {
 // *********************************************************** LENGTH CONVERTION **********************************************************
 function lengthConvert() {
 
-  const num = document.getElementById("inputbox");
-  const inputUnit = document.getElementById("box1");
-  const outputUnit = document.getElementById("box2");
+  const numElement = document.getElementById("inputbox");
+  const num = parseFloat(numElement.value);
+  const inputUnitElement = document.getElementById("box1");
+  const inputUnit = inputUnitElement.value;
+  const outputUnitElement = document.getElementById("box2");
+  const outputUnit = outputUnitElement.value;
   const output = document.getElementById("outputbox");
 
   if (!validateInput(num, "Length", inputUnit)) return;
@@ -217,6 +196,8 @@ function fromCentimeter(centimeter, unit) {
     case "feet": return centimeter / 30.48;
     case "inch": return centimeter / 2.54;
   }
+
+  console.log("keremkeremkerem")
 }
 
 
@@ -224,9 +205,12 @@ function fromCentimeter(centimeter, unit) {
 
 function temperatureConvert() {
 
-  const num = document.getElementById("inputbox");
-  const inputUnit = document.getElementById("box1");
-  const outputUnit = document.getElementById("box2");
+  const numElement = document.getElementById("inputbox");
+  const num = parseFloat(numElement.value);
+  const inputUnitElement = document.getElementById("box1");
+  const inputUnit = inputUnitElement.value;
+  const outputUnitElement = document.getElementById("box2");
+  const outputUnit = outputUnitElement.value;
   const output = document.getElementById("outputbox");
 
   if (!validateInput(num, "Temperature", inputUnit)) return;
@@ -260,9 +244,12 @@ function fromCelcius(celcius, unit) {
 
 function liquidConvert() {
 
-  const num = document.getElementById("inputbox");
-  const inputUnit = document.getElementById("box1");
-  const outputUnit = document.getElementById("box2");
+  const numElement = document.getElementById("inputbox");
+  const num = parseFloat(numElement.value);
+  const inputUnitElement = document.getElementById("box1");
+  const inputUnit = inputUnitElement.value;
+  const outputUnitElement = document.getElementById("box2");
+  const outputUnit = outputUnitElement.value;
   const output = document.getElementById("outputbox");
 
   if (!validateInput(num, "Liquid", inputUnit)) return;
@@ -343,7 +330,9 @@ function fillBox1() {
   }
 }
 
+
 function fillBox2() {
+
   const weightUnits = ["kg", "g", "lb"];
   const lengthUnits = ["m", "cm", "feet", "inch"];
   const temperatureUnits = ["C", "F", "K"];
@@ -357,14 +346,14 @@ function fillBox2() {
 
   let units = [];
 
-  if(key == "Weight") units = weightUnits;
-  else if(key == "Length") units = lengthUnits;
-  else if(key == "Temperatures") units = temperatureUnits;
-  else if(key == "Liquids") units = liquidUnits;
+  if (key == "Weight") units = weightUnits;
+  else if (key == "Length") units = lengthUnits;
+  else if (key == "Temperatures") units = temperatureUnits;
+  else if (key == "Liquids") units = liquidUnits;
 
   const box2Units = units.filter(unit => unit !== box1.value);
 
-  for(let i=0; i<box2Units.length; i++){
+  for (let i = 0; i < box2Units.length; i++) {
     const options = document.createElement("option");
     options.value = box2Units[i];
     options.textContent = box2Units[i];
