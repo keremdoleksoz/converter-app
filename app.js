@@ -14,6 +14,8 @@ function test() {
 
 
   type.addEventListener("change", () => {
+
+    console.log("aaaaa")
     const key = type.value;
     box1.innerHTML = "";
     box2.innerHTML = "";
@@ -38,6 +40,8 @@ function test() {
           box2.appendChild(options2);
         }
       })
+
+      weightConvert();
     }
 
     // ***********************************************************LENGTH**********************************************************
@@ -111,21 +115,21 @@ function test() {
 
 // ***********************************************************INPUT CONTROL**********************************************************
 
-function validateInput(num, type, inputUnit){
-  if(Number.isNaN(num)){
+function validateInput(num, type, inputUnit) {
+  if (Number.isNaN(num)) {
     alert("Please enter a value")
     return false;
   }
 
-  else if( type != "Temperature" && num < 0){
+  else if (type != "Temperature" && num < 0) {
     alert("Physical Quantities can't take negative values");
     return false;
   }
 
-  else if(type == "Temperature"){
+  else if (type == "Temperature") {
     const x = toCelcius(num, inputUnit);
 
-    if(x < -273.15){
+    if (x < -273.15) {
       alert("Temperature can't be below the absolute zero point.");
       return false;
     }
@@ -138,22 +142,32 @@ function validateInput(num, type, inputUnit){
 // *********************************************************** WEIGHT CONVERTION **********************************************************
 function weightConvert() {
 
-  const num = Number(test.input.value);
-  const inputUnit = test.box1.value;
-  const outputUnit = test.box2.value;
+  console.log("xxxx");
 
-  if(!validateInput(num, "Weight" , inputUnit)) return;
+
+  const numElement = document.getElementById("inputbox");
+  const num = parseFloat(numElement.value);
+  const inputUnitElement = document.getElementById("box1");
+  const inputUnit = inputUnitElement.value;
+  const outputUnitElement = document.getElementById("box2");
+  const outputUnit = outputUnitElement.value;
+  const output = document.getElementById("outputbox");
+
+  if (!validateInput(num, "Weight", inputUnit)) return;
 
   const gram = toGram(num, inputUnit);
+  console.log(gram, "gramreturn")
   const result = fromGram(gram, outputUnit);
+  console.log(result, "result donus")
 
-  test.output.value = result;
+  output.value = result;
 
 }
 
 function toGram(value, unit) {
+  console.log("kerem")
   switch (unit) {
-    case "Kg": return value * 1000;
+    case "kg": return value * 1000;
     case "g": return value;
     case "lb": return value * 453.59237;
   }
@@ -161,23 +175,28 @@ function toGram(value, unit) {
 
 function fromGram(gram, unit) {
   switch (unit) {
-    case "Kg": return gram / 1000;
+    case "kg": return gram / 1000;
     case "g": return gram;
     case "lb": return gram / 453.59237
   }
+
+  console.log(gram, "test1234")
 }
 
 // *********************************************************** LENGTH CONVERTION **********************************************************
 function lengthConvert() {
 
-  const num = Number(test.input.value);
-  const inputUnit = test.box1.value;
-  const outputUnit = test.box2.value;
+  const num = document.getElementById("inputbox");
+  const inputUnit = document.getElementById("box1");
+  const outputUnit = document.getElementById("box2");
+  const output = document.getElementById("outputbox");
+
+  if (!validateInput(num, "Length", inputUnit)) return;
 
   const centimeter = toCentimeter(num, inputUnit);
   const result = fromCentimeter(centimeter, outputUnit);
 
-  test.output.value = result;
+  output.value = result;
 
 }
 
@@ -205,14 +224,17 @@ function fromCentimeter(centimeter, unit) {
 
 function temperatureConvert() {
 
-  const num = Number(test.input.value);
-  const inputUnit = test.box1.value;
-  const outputUnit = test.box2.value;
+  const num = document.getElementById("inputbox");
+  const inputUnit = document.getElementById("box1");
+  const outputUnit = document.getElementById("box2");
+  const output = document.getElementById("outputbox");
+
+  if (!validateInput(num, "Temperature", inputUnit)) return;
 
   const celcius = toCelcius(num, inputUnit);
   const result = fromCelcius(celcius, outputUnit);
 
-  test.output.value = result;
+  output.value = result;
 
 }
 
@@ -238,14 +260,17 @@ function fromCelcius(celcius, unit) {
 
 function liquidConvert() {
 
-  const num = Number(test.input.value);
-  const inputUnit = test.box1.value;
-  const outputUnit = test.box2.value;
+  const num = document.getElementById("inputbox");
+  const inputUnit = document.getElementById("box1");
+  const outputUnit = document.getElementById("box2");
+  const output = document.getElementById("outputbox");
+
+  if (!validateInput(num, "Liquid", inputUnit)) return;
 
   const milileter = toMilileter(num, inputUnit);
   const result = fromMilileter(milileter, outputUnit);
 
-  test.output.value = result;
+  output.value = result;
 
 }
 
@@ -262,6 +287,88 @@ function fromMilileter(milileter, unit) {
     case "L": return milileter / 1000;
     case "ml": return milileter;
     case "gal": return milileter / 3785.41;
+  }
+}
+
+// *********************************************************** BOX FILLING MECHANISMS **********************************************************
+
+function fillBox1() {
+
+  const weightUnits = ["kg", "g", "lb"];
+  const lengthUnits = ["m", "cm", "feet", "inch"];
+  const temperatureUnits = ["C", "F", "K"];
+  const liquidUnits = ["L", "ml", "gal"];
+  const type = document.getElementById("type");
+  const key = type.value;
+  const box1 = document.getElementById("box1");
+
+  box1.innerHTML = "";
+
+  if (key == "Weight") {
+    for (let i = 0; i < weightUnits.length; i++) {
+      const options = document.createElement("option");
+      options.value = weightUnits[i];
+      options.textContent = weightUnits[i];
+      box1.appendChild(options);
+    }
+  }
+
+  else if (key == "Length") {
+    for (let i = 0; i < lengthUnits.length; i++) {
+      const options = document.createElement("option");
+      options.value = lengthUnits[i];
+      options.textContent = lengthUnits[i];
+      box1.appendChild(options);
+    }
+  }
+
+  else if (key == "Temperatures") {
+    for (let i = 0; i < temperatureUnits.length; i++) {
+      const options = document.createElement("option");
+      options.value = temperatureUnits[i];
+      options.textContent = temperatureUnits[i];
+      box1.appendChild(options);
+
+    }
+  }
+
+  else if (key == "Liquids") {
+    for (let i = 0; i < liquidUnits.length; i++) {
+      const options = document.createElement("option");
+      options.value = liquidUnits[i];
+      options.textContent = liquidUnits[i];
+      box1.appendChild(options);
+
+    }
+  }
+}
+
+function fillBox2() {
+  const weightUnits = ["kg", "g", "lb"];
+  const lengthUnits = ["m", "cm", "feet", "inch"];
+  const temperatureUnits = ["C", "F", "K"];
+  const liquidUnits = ["L", "ml", "gal"];
+
+  const key = document.getElementById("type").value;
+  const box1 = document.getElementById("box1");
+  const box2 = document.getElementById("box2");
+
+  box2.innerHTML = "";
+
+  let units = [];
+
+  if(key == "Weight") units = weightUnits;
+  else if(key == "Length") units = lengthUnits;
+  else if(key == "Temperatures") units = temperatureUnits;
+  else if(key == "Liquids") units = liquidUnits;
+
+  const box2Units = units.filter(unit => unit !== box1.value);
+
+  for(let i=0; i<box2Units.length; i++){
+    const options = document.createElement("option");
+    options.value = box2Units[i];
+    options.textContent = box2Units[i];
+    box2.appendChild(options);
   }
 }
 
