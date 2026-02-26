@@ -6,11 +6,12 @@
 </head>
 
 
-<body onload="test()"> 
+<body onload="driver()"> 
 
     <form id="typebox" method="post">
         <label for="typebox">Select a type</label>
-        <select name="Type" id="type">
+        <select name="Type" id="type" required>
+            <option value="" disabled selected>...</option>
             <option value="Weight">Weight</option>
             <option value="Length">Length</option>
             <option value="Liquids">Liquids</option>

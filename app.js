@@ -1,104 +1,51 @@
 
-function test() {
-
+function driver() {
   const type = document.getElementById("type");
-  const input = document.getElementById("inputbox")
   const box1 = document.getElementById("box1");
   const box2 = document.getElementById("box2");
-  const output = document.getElementById("outputbox");
-  const weightUnits = ["kg", "g", "lb"];
-  const lengthUnits = ["m", "cm", "feet", "inch"];
-  const temperatureUnits = ["C", "F", "K"];
-  const liquidUnits = ["L", "ml", "gal"];
+  const input = document.getElementById("inputbox");
 
+
+  fillBox1();
+  fillBox2();
+  convert();
 
   type.addEventListener("change", () => {
-    const key = type.value;
+    fillBox1();
+    fillBox2();
+    convert();
+  });
 
-    console.log("aaaaa")
+  box1.addEventListener("change", () =>{
+    fillBox2();
+    convert();
 
-    // ***********************************************************WEIGHT**********************************************************
-    if (key == "Weight") {
-      fillBox1();
-      fillBox2();
-      weightConvert();
+  });
 
-      box1.addEventListener("change", () => {
-        fillBox2();
-        weightConvert();
-      });
+  box2.addEventListener("change", () =>{
+    convert();
+  });
 
-      box2.addEventListener("change", () => {
-        weightConvert();
-      });
-    }
+  input.addEventListener("input", convert);
 
+}
 
-    // ***********************************************************LENGTH**********************************************************
+function convert(){
+  const key = document.getElementById("type").value;
+  if(!key) return;
 
-      else if (key == "Length") {
-        console.log("merhaba")
-      fillBox1();
-      fillBox2();
-      lengthConvert();
+  if(key == "Weight") return weightConvert();
+  else if(key == "Length") return lengthConvert();
+  else if(key == "Temperatures") return temperatureConvert();
+  else if(key == "Liquids") return liquidConvert();
 
-      box1.addEventListener("change", () => {
-        fillBox2();
-        lengthConvert();
-      });
-
-      box2.addEventListener("change", () => {
-        lengthConvert();
-      });
-    }
-
-
-    // ***********************************************************TEMPERATURES****************************************************
-
-      else if (key == "Temperatures") {
-      fillBox1();
-      fillBox2();
-      temperatureConvert();
-
-      box1.addEventListener("change", () => {
-        fillBox2();
-        temperatureConvert();
-      });
-
-      box2.addEventListener("change", () => {
-        temperatureConvert();
-      });
-    }
-
-
-    // ***********************************************************LIQUIDS**********************************************************
-
-     else if (key == "Liquids") {
-      fillBox1();
-      fillBox2();
-      liquidConvert();
-
-      box1.addEventListener("change", () => {
-        fillBox2();
-        liquidConvert();
-      });
-
-      box2.addEventListener("change", () => {
-        liquidConvert();
-      });
-    }
-  })
 }
 
 // ***********************************************************INPUT CONTROL**********************************************************
 
 function validateInput(num, type, inputUnit) {
-  if (Number.isNaN(num)) {
-    alert("Please enter a value")
-    return false;
-  }
 
-  else if (type != "Temperature" && num < 0) {
+   if (type != "Temperature" && num < 0) {
     alert("Physical Quantities can't take negative values");
     return false;
   }
@@ -276,6 +223,8 @@ function fromMilileter(milileter, unit) {
     case "gal": return milileter / 3785.41;
   }
 }
+
+
 
 // *********************************************************** BOX FILLING MECHANISMS **********************************************************
 
