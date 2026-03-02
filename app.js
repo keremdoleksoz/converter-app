@@ -4,6 +4,7 @@ function driver() {
   const box1 = document.getElementById("box1");
   const box2 = document.getElementById("box2");
   const input = document.getElementById("inputbox");
+  const output = document.getElementById("outputbox");
 
   validateNegativity();
   fillBox1();
@@ -13,6 +14,8 @@ function driver() {
   type.addEventListener("change", () => {
     fillBox1();
     fillBox2();
+    input.value="";
+    output.value="";
     convert();
   });
 

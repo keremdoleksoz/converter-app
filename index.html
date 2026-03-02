@@ -5,10 +5,14 @@
     <title>Converter App</title>
     <link rel="stylesheet" href="resources/style.css">
     <meta name="viewport" content="width=device-width, initial-scale=1">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Science+Gothic:wght@100..900&display=swap" rel="stylesheet">
 </head>
 
 
-<body onload="driver()"> 
+<body onload="driver()">
 
     <p>CONVERTER APP</p>
 
@@ -22,11 +26,13 @@
             <option value="Temperatures">Temperatures</option>
         </select>
 
-        <label for="input">Enter a value</label> <input type="number" id="inputbox" placeholder="..." name="inputbox"step="any" required>
+        <label for="input">Enter a value</label> <input type="number" id="inputbox" placeholder="..." name="inputbox"
+            step="any" required>
         <select class="box1" id="box1"></select>
-        <label for="output">Result</label> <input type="number" id="outputbox" placeholder="..." name="outputbox" readonly>
+        <label for="output">Result</label> <input type="number" id="outputbox" placeholder="..." name="outputbox"
+            readonly>
         <select class="box2" id="box2"></select>
-        
+
     </form>
 
     <script src="app.js" defer></script>
