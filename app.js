@@ -5,7 +5,7 @@ function driver() {
   const box2 = document.getElementById("box2");
   const input = document.getElementById("inputbox");
 
-
+  validateNegativity();
   fillBox1();
   fillBox2();
   convert();
@@ -16,13 +16,13 @@ function driver() {
     convert();
   });
 
-  box1.addEventListener("change", () =>{
+  box1.addEventListener("change", () => {
     fillBox2();
     convert();
 
   });
 
-  box2.addEventListener("change", () =>{
+  box2.addEventListener("change", () => {
     convert();
   });
 
@@ -30,14 +30,14 @@ function driver() {
 
 }
 
-function convert(){
+function convert() {
   const key = document.getElementById("type").value;
-  if(!key) return;
+  if (!key) return;
 
-  if(key == "Weight") return weightConvert();
-  else if(key == "Length") return lengthConvert();
-  else if(key == "Temperatures") return temperatureConvert();
-  else if(key == "Liquids") return liquidConvert();
+  if (key == "Weight") return weightConvert();
+  else if (key == "Length") return lengthConvert();
+  else if (key == "Temperatures") return temperatureConvert();
+  else if (key == "Liquids") return liquidConvert();
 
 }
 
@@ -45,21 +45,43 @@ function convert(){
 
 function validateInput(num, type, inputUnit) {
 
-   if (type != "Temperature" && num < 0) {
+  const input = document.getElementById("inputbox");
+  const output = document.getElementById("outputbox");
+
+  if (type != "Temperature" && num < 0) {
     alert("Physical Quantities can't take negative values");
+    input.value = "";
+    output.value = "";
     return false;
   }
 
-  else if (type == "Temperature") {
+  if (type == "Temperature") {
     const x = toCelcius(num, inputUnit);
 
     if (x < -273.15) {
       alert("Temperature can't be below the absolute zero point.");
+      input.value = "";
+      output.value = "";
       return false;
     }
   }
 
   return true;
+}
+
+function validateNegativity() {
+  const input = document.getElementById("inputbox");
+  const type = document.getElementById("type");
+  const unit = document.getElementById("box1");
+
+  const allowNegativity = () =>
+    type.value === "Temperatures" && unit.value !== "K";
+
+  input.addEventListener("keydown", (event) => {
+    if (!allowNegativity() && event.key === "-") {
+      event.preventDefault();
+    }
+  });
 }
 
 
@@ -81,7 +103,7 @@ function weightConvert() {
   const gram = toGram(num, inputUnit);
   //console.log(gram, "gramreturn")
   const result = fromGram(gram, outputUnit);
- // console.log(result, "result donus")
+  // console.log(result, "result donus")
 
   output.value = result;
 
