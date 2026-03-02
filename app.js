@@ -88,7 +88,7 @@ function validateNegativity() {
 // *********************************************************** WEIGHT CONVERTION **********************************************************
 function weightConvert() {
 
-  console.log("xxxx");
+  //console.log("entered weightconvert");
 
   const numElement = document.getElementById("inputbox");
   const num = parseFloat(numElement.value);
@@ -110,7 +110,7 @@ function weightConvert() {
 }
 
 function toGram(value, unit) {
-  console.log("kerem")
+  //console.log("entered togram")
   switch (unit) {
     case "kg": return value * 1000;
     case "g": return value;
@@ -125,7 +125,7 @@ function fromGram(gram, unit) {
     case "lb": return gram / 453.59237
   }
 
-  console.log(gram, "test1234")
+  //console.log(gram, "return gram test")
 }
 
 // *********************************************************** LENGTH CONVERTION **********************************************************
@@ -166,7 +166,7 @@ function fromCentimeter(centimeter, unit) {
     case "inch": return centimeter / 2.54;
   }
 
-  console.log("keremkeremkerem")
+  //console.log("entered centimeter")
 }
 
 
